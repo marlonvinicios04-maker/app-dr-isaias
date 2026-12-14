@@ -223,6 +223,15 @@ summary{cursor:pointer;font-weight:600;min-height:28px}
 <p class="note" style="margin-top:14px">Só você vê os compromissos. Os clientes veem apenas os horários livres.</p>
 </div>
 <p class="note" id="aerr" hidden></p>
+<details id="lg" hidden><summary>Área do advogado</summary>
+<form id="lgf" novalidate style="margin-top:12px">
+<label for="lge">E-mail<input id="lge" type="email" autocomplete="username"></label>
+<label for="lgs">Senha<input id="lgs" type="password" autocomplete="current-password"></label>
+<button class="btn" type="submit">Entrar</button>
+</form>
+<button class="btn alt" id="lgo" type="button" hidden style="width:100%;margin-top:12px">Sair</button>
+<p class="note" id="lgw" style="margin:10px 0 0"></p>
+</details>
 </section>
 
 <section id="orcamento">
@@ -399,13 +408,25 @@ $('vCli').addEventListener('click',()=>view(false));$('vAdm').addEventListener('
 rCli();
 const fail=()=>{if(ready)return;$('slots').innerHTML='<p class="note">A agenda online não carregou neste acesso. Peça seu horário pelo WhatsApp.</p><a class="btn" href="'+waLink('Olá, Dr. Isaias. Gostaria de agendar um atendimento.')+'" target="_blank" rel="noopener" style="grid-column:1/-1">Pedir horário pelo WhatsApp</a>'};
 const to=setTimeout(fail,10000);
-(async()=>{try{db=await window.claude?.use?.('db');if(!db){clearTimeout(to);fail();return}
+const FB_CFG=null; // Firebase: {apiKey,authDomain,projectId,appId}
+const FB_OWNER=''; // UID do Dr. Isaias no Firebase Authentication
+const inClaude=!!(window.claude&&window.claude.use);
+const ld=u=>new Promise((r,j)=>{const sc=document.createElement('script');sc.src=u;sc.onload=r;sc.onerror=j;document.head.appendChild(sc)});
+let fbAuth=null,unMine=null;
+const fbInit=async()=>{if(!FB_CFG)return null;const B='https://cdn.jsdelivr.net/npm/firebase@10.12.2/';
+await ld(B+'firebase-app-compat.js');await ld(B+'firebase-auth-compat.js');await ld(B+'firebase-firestore-compat.js');
+const app=firebase.initializeApp(FB_CFG);const fs=firebase.firestore(app);fbAuth=firebase.auth(app);
+return{doc:p=>{const r=fs.doc(p);return{set:o=>r.set(o),delete:()=>r.delete(),onSnapshot:(cb,er)=>r.onSnapshot(x=>cb({exists:x.exists,data:()=>x.data()}),er)}},
+collection:p=>{const r=fs.collection(p);return{onSnapshot:(cb,er)=>r.onSnapshot(x=>cb({docs:x.docs.map(d=>({id:d.id,data:()=>d.data()}))}),er)}}}};
+const ownOn=()=>{$('seg').hidden=false;rCfg();if(unMine)unMine();
+unMine=db.collection('data/users/'+uid).onSnapshot(s=>{mine=s.docs.map(d=>{const x=d.data();return{id:d.id,d:String(x.d),i:+x.i,f:+x.f,t:x.t,l:x.l,o:x.o}});rOwn()},()=>say('Não foi possível carregar seus compromissos.'))};
+const ownOff=()=>{if(unMine)unMine();unMine=null;mine=[];uid=null;$('seg').hidden=true;view(false)};
+(async()=>{try{db=inClaude?await window.claude.use('db'):await fbInit();if(!db){clearTimeout(to);fail();return}
 let gotB=false,gotC=false;const go=()=>{if(gotB&&gotC){clearTimeout(to);ready=true;rCli();rOwn()}};
 db.doc('config/horarios').onSnapshot(s=>{if(s.exists){const c=s.data();cfg={dias:Array.isArray(c.dias)?c.dias.map(Number):cfg.dias,ini:String(c.ini||'09:00'),fim:String(c.fim||'18:00'),dur:+c.dur||60}}gotC=true;rCfg();go()},()=>{gotC=true;go()});
 db.collection('ocupados').onSnapshot(s=>{busy=s.docs.map(d=>{const x=d.data();return{d:String(x.d),i:+x.i,f:+x.f}});gotB=true;go()},()=>{clearTimeout(to);fail()});
-const user=await window.claude.use('user');const adm=(await user?.canEdit())??false;
-if(adm){uid=await user.id();$('seg').hidden=false;rCfg();
-db.collection('data/users/'+uid).onSnapshot(s=>{mine=s.docs.map(d=>{const x=d.data();return{id:d.id,d:String(x.d),i:+x.i,f:+x.f,t:x.t,l:x.l,o:x.o}});rOwn()},()=>say('Não foi possível carregar seus compromissos.'))}
+if(inClaude){const user=await window.claude.use('user');const adm=(await user?.canEdit())??false;if(adm){uid=await user.id();ownOn()}}
+else{$('lg').hidden=false;fbAuth.onAuthStateChanged(u=>{const ok=!!u&&u.uid===FB_OWNER;$('lgf').hidden=!!u;$('lgo').hidden=!u;$('lgw').textContent=u?(ok?'Conectado como advogado.':'Esta conta não tem acesso à agenda.'):'';if(ok){uid=u.uid;ownOn()}else ownOff()})}
 }catch(err){clearTimeout(to);fail()}})();
 let rc=null,rR=null,logoImg=null;
 const loadLogo=()=>new Promise(r=>{if(logoImg)return r(logoImg);const i=new Image();i.onload=()=>{logoImg=i;r(i)};i.onerror=()=>r(null);i.src='logo.jpg'});
@@ -438,6 +459,8 @@ await dls.save({filename:fname()+'.pdf',data:d.output('arraybuffer')})}catch(e){
 const AP='https://claude.ai/artifact/9XDtiyyuHJ1ZDURTjYvmPA';
 $('shareAp').href='https://wa.me/?text='+encodeURIComponent('Conheça o Dr. Isaias Pinto de Souza, advogado criminalista em Macaé e região (OAB/RJ 267.066): '+AP);
 $('copyAp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(AP);$('copyAp').textContent='Link copiado'}catch(e){$('copyAp').textContent='Não foi possível copiar'}});
+$('lgf').addEventListener('submit',async e=>{e.preventDefault();if(!fbAuth)return;$('lgw').textContent='Entrando…';try{await fbAuth.signInWithEmailAndPassword($('lge').value.trim(),$('lgs').value);$('lgs').value=''}catch(err){$('lgw').textContent='E-mail ou senha incorretos.'}});
+$('lgo').addEventListener('click',()=>{if(fbAuth)fbAuth.signOut()});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('copy').textContent='Copiado'}catch(e){$('copy').textContent='Não foi possível copiar'}});
 }
 </script>
