@@ -1,8 +1,8 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Troque UID_DO_DR_ISAIAS pelo UID da conta dele (Authentication > Users)
-    function isOwner() { return request.auth != null && request.auth.uid == 'UID_DO_DR_ISAIAS'; }
+    // UID da conta do Dr. Isaias (Authentication > Users)
+    function isOwner() { return request.auth != null && request.auth.uid == 'k29ndOycqDhavEtVMwTgfeh2wpy1'; }
 
     // Horários ocupados (só data e hora, sem detalhes) e horário de atendimento: todos leem, só o advogado grava
     match /ocupados/{id} { allow read: if true; allow write: if isOwner(); }
