@@ -408,7 +408,7 @@ $('vCli').addEventListener('click',()=>view(false));$('vAdm').addEventListener('
 rCli();
 const fail=()=>{if(ready)return;$('slots').innerHTML='<p class="note">A agenda online não carregou neste acesso. Peça seu horário pelo WhatsApp.</p><a class="btn" href="'+waLink('Olá, Dr. Isaias. Gostaria de agendar um atendimento.')+'" target="_blank" rel="noopener" style="grid-column:1/-1">Pedir horário pelo WhatsApp</a>'};
 const to=setTimeout(fail,10000);
-const FB_CFG=null; // Firebase: {apiKey,authDomain,projectId,appId}
+const FB_CFG={apiKey:'AIzaSyATpXK2Wi4dQzRb2rTCB0IgJ8jj91Ja9Go',authDomain:'app-dr-isaias.firebaseapp.com',projectId:'app-dr-isaias',storageBucket:'app-dr-isaias.firebasestorage.app',messagingSenderId:'944529464454',appId:'1:944529464454:web:32119b1e72fb0815eb0507'};
 const FB_OWNER='k29ndOycqDhavEtVMwTgfeh2wpy1'; // UID do Dr. Isaias no Firebase Authentication
 const inClaude=!!(window.claude&&window.claude.use);
 const ld=u=>new Promise((r,j)=>{const sc=document.createElement('script');sc.src=u;sc.onload=r;sc.onerror=j;document.head.appendChild(sc)});
