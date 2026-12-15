@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App Dr. Isaias</title>
+<meta name="claude:search" content="Aplicativo web de um advogado criminalista com apresentação, frentes de atuação, botão de atendimento urgente e formulário para solicitar serviços que gera um comprovante em imagem ou PDF, e agenda com horários livres para agendar atendimento. Interface de celular com navegação inferior, em tons de preto e dourado, no estilo de um cartão de visita digital ou app de escritório de advocacia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0a08;--card:#17130e;--ink:#f2ece1;--mute:#b3a994;--wine:#c9a24c;--wine2:#e2c27a;--rose:#e2c27a;--silver:#cfd2d6;--on:#15110b;--line:#33291c;--ok:#1f7a4d}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cinzel","Libre Caslon Text",Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+a{color:inherit}
+.app{max-width:560px;margin:0 auto;min-height:100%;padding-bottom:96px;background:var(--bg)}
+header{background:linear-gradient(160deg,#1c160e,#0a0806 70%);border-bottom:1px solid #6b5426;color:#fff;padding:28px 20px 34px;position:relative;overflow:hidden}
+header svg.bg{position:absolute;right:-30px;bottom:-20px;width:220px;opacity:.16}
+.who{display:flex;gap:16px;align-items:center;position:relative}
+.mono{flex:none;width:72px;height:72px;border-radius:50%;background:linear-gradient(145deg,#f1d68e,#b8892f);color:var(--on);display:grid;place-items:center;font:700 22px "Cinzel","Libre Caslon Text",serif}
+header h1{font-size:clamp(26px,6vw,34px)}
+.oab{color:var(--rose);font-size:14px;margin-top:4px}
+.tag{position:relative;margin:22px 0 0;font:400 clamp(20px,5vw,24px)/1.25 "Libre Caslon Text",serif}
+.place{position:relative;margin-top:8px;color:var(--silver);font-size:15px}
+.urg{position:relative;margin-top:14px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:12px;background:linear-gradient(145deg,#f1d68e,#c9a24c);color:var(--on);font-weight:600;text-decoration:none;font-size:17px;border:0;width:100%;cursor:pointer}
+.urg:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.dot{width:10px;height:10px;border-radius:50%;background:#d22c3c;box-shadow:0 0 0 4px #d22c3c33}
+main section{display:none;padding:24px 20px}
+main section.on{display:block}
+h2{font-size:clamp(24px,5.5vw,30px);margin-bottom:12px;color:var(--wine2)}
+.logo{margin:-24px -20px 22px;aspect-ratio:16/9;max-height:300px;width:calc(100% + 40px);background:#0c0a08 url(logo.jpg) center/cover no-repeat;border-bottom:1px solid #6b5426}
+p{margin:0 0 14px}
+.lead{font-size:17px}
+.areas{display:grid;gap:12px;margin-top:18px}
+.area{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden}
+.area button{all:unset;box-sizing:border-box;display:flex;gap:14px;align-items:center;width:100%;padding:16px;cursor:pointer;min-height:64px}
+.area .ic{flex:none;width:44px;height:44px;border-radius:10px;background:var(--wine);display:grid;place-items:center}
+.area .ic svg{width:24px;height:24px;stroke:var(--on);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.area h3{font-size:18px;flex:1}
+.area .ch{flex:none;transition:transform .2s;color:var(--mute)}
+.area.open .ch{transform:rotate(90deg)}
+.area .bd{display:none;padding:0 16px 16px 74px;color:var(--mute);font-size:15px}
+.area.open .bd{display:block}
+.area .bd a{display:inline-block;margin-top:6px;color:var(--wine2);font-weight:600}
+.steps{display:grid;gap:0;margin:18px 0 6px;counter-reset:s}
+.steps div{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.steps div::before{counter-increment:s;content:counter(s);width:28px;height:28px;border-radius:50%;background:linear-gradient(145deg,#f1d68e,#b8892f);color:var(--on);display:grid;place-items:center;font-weight:600;font-size:14px}
+.bio{margin:-24px -20px 0;min-height:clamp(520px,145vw,760px);background:#0d0a08 url(bio.jpg) center 12%/cover no-repeat;display:flex;align-items:flex-end;position:relative}
+.bio::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,8,6,0) 25%,rgba(10,8,6,.78) 55%,rgba(10,8,6,.96) 80%)}
+.bio-tx{position:relative;padding:24px 20px 26px;color:#fff}
+.bio h2{font-size:clamp(26px,6.5vw,36px);margin:0;color:#fff}
+.bio-sub{color:#e2c27a;font:600 15px Inter,sans-serif;letter-spacing:.02em;margin:6px 0 12px}
+.bio p{font-size:17px;margin:0;color:#f3ece2}
+.where{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:18px 0 0;padding:14px 16px;border:1px solid #6b5426;border-radius:12px;background:var(--card)}
+.where b{font:600 18px Cinzel,Georgia,serif;color:var(--wine2)}
+.where span{color:var(--silver)}
+.svc{display:grid;gap:8px}
+.svc a{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:56px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-decoration:none;font-weight:500}
+.svc .ic{flex:none;width:36px;height:36px;border-radius:9px;background:var(--wine);display:grid;place-items:center}
+.svc .ic svg{width:20px;height:20px;stroke:var(--on);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.svc a span:last-child{margin-left:auto;color:var(--mute)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.facts b{display:block;font:700 18px "Libre Caslon Text",serif;color:var(--wine2)}
+.facts span{font-size:14px;color:var(--mute)}
+form{display:grid;gap:14px;margin-top:8px}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips label{display:block;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;min-height:44px}
+
+.chips label:has(input:checked){background:var(--wine);border-color:var(--wine);color:var(--on)}
+.chips label:has(input:focus-visible){outline:3px solid var(--rose)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--mute)}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--wine)}
+.btn{min-height:52px;border-radius:12px;border:0;background:var(--wine);color:var(--on);font:600 17px Inter,sans-serif;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 18px}
+.btn.alt{background:transparent;color:var(--wine2);border:1.5px solid var(--wine2)}
+.note{font-size:13px;color:var(--mute)}
+.err{color:#c22;font-size:14px;display:none}
+.done{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:8px}
+.done.on{display:grid;gap:12px}
+.done pre{white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;background:var(--bg);padding:12px;border-radius:10px;margin:0}
+.ct{display:grid;gap:12px;margin-top:16px}
+.ct div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.ct b{display:block}
+.ct span{color:var(--mute);font-size:15px}
+.ethic{margin-top:22px;padding:14px;border-radius:12px;background:#1a150f;font-size:13px;color:var(--mute)}
+nav{position:fixed;left:0;right:0;bottom:0;background:#0f0c09;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav a{display:grid;justify-items:center;align-content:start;text-align:center;line-height:1.15;gap:3px;padding:9px 2px;font-size:12.5px;color:var(--mute);text-decoration:none;min-height:60px}
+nav a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav a.on{color:var(--wine2);font-weight:600}
+[hidden]{display:none!important}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:18px}
+.seg button{min-height:44px;border:0;border-radius:9px;background:none;color:var(--mute);font:600 15px Inter,sans-serif;cursor:pointer}
+.seg button.on{background:var(--wine);color:var(--on)}
+.ccard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.ccal button{background:transparent;color:var(--mute)}
+.ccal button.av{background:#2a2114;color:var(--wine2);font-weight:600;border:1px solid #6b5426}
+.ccal button.on{background:var(--wine);color:var(--on);border-color:var(--wine)}
+.ccal button:disabled{opacity:.35;cursor:default}
+.leg{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:13px;color:var(--mute)}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.lg1{background:#2a2114;border:1px solid #c9a24c}.lg2{background:transparent;border:1px solid var(--line)}
+.per{grid-column:1/-1;font-size:14px;font-weight:600;color:var(--silver);margin-top:6px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
+.days button{flex:none;width:68px;min-height:72px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:14px Inter,sans-serif;cursor:pointer;scroll-snap-align:start}
+.days button b{display:block;font:700 22px "Libre Caslon Text",serif}
+.days button.on{background:var(--wine);border-color:var(--wine);color:var(--on)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:16px 0}
+.slots button{min-height:48px;border-radius:10px;border:1.5px solid var(--wine2);background:var(--card);color:var(--wine2);font:600 16px Inter,sans-serif;cursor:pointer}
+.slots button.on{background:var(--wine);color:var(--on);border-color:var(--wine)}
+.slots p{grid-column:1/-1;margin:0}
+.pick{background:linear-gradient(145deg,#f1d68e,#b8892f);color:var(--on);padding:12px 14px;border-radius:10px;font-weight:600}
+.calh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.calh b{font:700 20px "Libre Caslon Text",serif;text-transform:capitalize}
+.calh button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal span{font-size:13px;color:var(--mute);padding:4px 0}
+.cal button{min-height:44px;border-radius:10px;border:0;background:var(--card);color:var(--ink);font:15px Inter,sans-serif;cursor:pointer;position:relative}
+.cal button.off{opacity:.45}
+.cal button.td{outline:1.5px solid var(--wine2)}
+.cal button.on{background:var(--wine);color:var(--on)}
+.cal button i{position:absolute;left:50%;bottom:5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--wine2)}
+.cal button.on i{background:#fff}
+.dl{display:grid;gap:8px;margin:18px 0}
+.dl h3{font-size:19px}
+.ev{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--wine2);border-radius:12px;padding:12px;color:var(--ink);font:15px Inter,sans-serif;cursor:pointer}
+.ev b{font-size:16px}.ev small{display:block;color:var(--mute);font-size:14px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wd{display:flex;flex-wrap:wrap;gap:6px}
+.wd label{display:flex;gap:6px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);min-height:44px}
+.wd input{width:18px;height:18px;min-height:0;accent-color:var(--wine)}
+details{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<main>
+<section id="inicio">
+<div class="bio" role="img" aria-label="Dr. Isaias Pinto de Souza, advogado criminalista">
+<div class="bio-tx">
+<h2>Dr. Isaias Pinto de Souza</h2>
+<div class="bio-sub">Advogado Criminalista · OAB/RJ 267.066</div>
+<p>Atuação firme e estratégica na defesa dos seus direitos, com atendimento humanizado e urgente, a qualquer hora. Sua liberdade é a minha prioridade.</p>
+</div></div>
+<div class="where"><b>Macaé e Região</b><span>Atendimento presencial e digital</span></div>
+<a class="urg" id="urg" href="#" target="_blank" rel="noopener"><span class="dot"></span>Atendimento urgente 24h</a>
+<h2 style="margin-top:28px">Serviços</h2>
+<div class="svc" id="svc"></div>
+<h2 style="margin-top:28px">Como funciona</h2>
+<div class="steps">
+<div><span>Você solicita o serviço pelo app, com um breve depoimento, e recebe um comprovante.</span></div>
+<div><span>O caso é analisado com sigilo e você recebe retorno pelo canal escolhido.</span></div>
+<div><span>Em reunião, são apresentadas as possibilidades e a proposta de honorários.</span></div>
+</div>
+<a class="btn" href="#agenda" style="margin-top:14px">Agendar atendimento</a>
+<a class="btn alt" href="#orcamento" style="margin-top:10px">Solicitar Serviços</a>
+</section>
+
+<section id="atuacao">
+<div class="logo" role="img" aria-label="Logo Isaias Pinto de Souza, Advocacia Criminal"></div>
+<h2>Frentes de atuação</h2>
+<p>Toque em uma área para saber mais.</p>
+<div class="areas" id="areas"></div>
+</section>
+
+<section id="agenda">
+<div class="logo" role="img" aria-label="Logo Isaias Pinto de Souza, Advocacia Criminal"></div>
+<h2>Agenda</h2>
+<div class="seg" id="seg" hidden><button type="button" id="vCli" class="on">Visão do cliente</button><button type="button" id="vAdm">Meus compromissos</button></div>
+<div id="cli">
+<p>Escolha um dia e um horário livre. O pedido segue para o WhatsApp do Dr. Isaias, que confirma o atendimento. Aqui aparecem apenas os horários disponíveis.</p>
+<div class="ccard">
+<div class="calh"><button type="button" id="cPrev" aria-label="Mês anterior">‹</button><b id="cTit"></b><button type="button" id="cNext" aria-label="Próximo mês">›</button></div>
+<div class="cal ccal" id="days"></div>
+<div class="leg"><span><i class="lg1"></i>Com horários livres</span><span><i class="lg2"></i>Sem horários</span></div>
+</div>
+<h3 id="sTit" style="margin:22px 0 4px;font-size:20px"></h3>
+<p class="note" id="sSub" style="margin:0"></p>
+<div class="slots" id="slots"><p class="note">Carregando horários…</p></div>
+<form id="bk" hidden novalidate>
+<div class="pick" id="pick"></div>
+<label for="bnome">Nome completo<input id="bnome" autocomplete="name"></label>
+<label for="btel">WhatsApp / telefone<input id="btel" type="tel" inputmode="tel" autocomplete="tel"></label>
+<label for="bas">Assunto<select id="bas"></select></label>
+<label for="bmod">Atendimento<select id="bmod"><option>Presencial em Macaé</option><option>Online (vídeo ou ligação)</option></select></label>
+<div class="err" id="berr">Preencha nome e telefone.</div>
+<a class="btn" id="bsend" href="#" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a>
+<p class="note">O horário fica reservado após a confirmação do Dr. Isaias.</p>
+</form>
+</div>
+<div id="own" hidden>
+<div class="calh"><button type="button" id="mPrev" aria-label="Mês anterior">‹</button><b id="mTit"></b><button type="button" id="mNext" aria-label="Próximo mês">›</button></div>
+<div class="cal" id="cal"></div>
+<div class="dl"><h3 id="dTit"></h3><div id="dl" class="dl" style="margin:0"></div>
+<button class="btn" type="button" id="novo">Novo compromisso</button></div>
+<form id="cf" hidden novalidate>
+<h3 id="cfTit">Novo compromisso</h3>
+<div class="row"><label for="cd">Data<input id="cd" type="date"></label><label for="ch">Horário<input id="ch" type="time" step="900"></label></div>
+<label for="cdur">Duração<select id="cdur"><option value="30">30 min</option><option value="60" selected>1 hora</option><option value="90">1h30</option><option value="120">2 horas</option><option value="180">3 horas</option><option value="240">4 horas</option><option value="480">Dia inteiro</option></select></label>
+<label for="ct">Compromisso<input id="ct" placeholder="Audiência, atendimento, diligência…"></label>
+<label for="cl">Local<input id="cl" placeholder="Fórum de Macaé, delegacia, online…"></label>
+<label for="co">Observações<textarea id="co"></textarea></label>
+<div class="err" id="cerr">Informe data, horário e compromisso.</div>
+<button class="btn" type="submit" id="csave">Salvar</button>
+<button class="btn alt" type="button" id="cdel" hidden>Excluir</button>
+<button class="btn alt" type="button" id="ccan">Cancelar</button>
+</form>
+<details><summary>Horário de atendimento ao público</summary>
+<form id="hf" novalidate style="margin-top:12px">
+<div class="wd" id="wd"></div>
+<div class="row"><label for="hi">Início<input id="hi" type="time" step="900"></label><label for="hfim">Fim<input id="hfim" type="time" step="900"></label></div>
+<label for="hd">Duração de cada atendimento<select id="hd"><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 hora</option><option value="90">1h30</option></select></label>
+<button class="btn" type="submit" id="hsave">Salvar horário</button>
+</form></details>
+<p class="note" style="margin-top:14px">Só você vê os compromissos. Os clientes veem apenas os horários livres.</p>
+</div>
+<p class="note" id="aerr" hidden></p>
+<details id="lg" hidden><summary>Área do advogado</summary>
+<form id="lgf" novalidate style="margin-top:12px">
+<label for="lge">E-mail<input id="lge" type="email" autocomplete="username"></label>
+<label for="lgs">Senha<input id="lgs" type="password" autocomplete="current-password"></label>
+<button class="btn" type="submit">Entrar</button>
+</form>
+<button class="btn alt" id="lgo" type="button" hidden style="width:100%;margin-top:12px">Sair</button>
+<p class="note" id="lgw" style="margin:10px 0 0"></p>
+</details>
+</section>
+
+<section id="orcamento">
+<div class="logo" role="img" aria-label="Logo Isaias Pinto de Souza, Advocacia Criminal"></div>
+<h2>Solicitar Serviços</h2>
+<p>Conte brevemente sua situação. As informações são tratadas com sigilo profissional.</p>
+<form id="f" novalidate>
+<label for="nome">Nome completo<input id="nome" autocomplete="name" required></label>
+<label for="tel">WhatsApp / telefone<input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(22) 9…" required></label>
+<label for="cidade">Cidade<input id="cidade" placeholder="Macaé, Rio das Ostras…"></label>
+<div><div style="font-size:14px;font-weight:500;margin-bottom:6px">Assunto</div><div class="chips" id="chips"></div></div>
+<label for="urgencia">Urgência
+<select id="urgencia"><option>Normal, posso aguardar retorno</option><option>Alguém está preso ou detido agora</option><option>Tenho audiência ou prazo próximo</option></select></label>
+<label for="relato">Breve Depoimento<textarea id="relato" placeholder="Sem detalhes sensíveis. Os pormenores serão tratados no atendimento."></textarea></label>
+<label for="canal">Prefiro retorno por
+<select id="canal"><option>WhatsApp</option><option>Ligação</option><option>Atendimento presencial</option></select></label>
+<label class="chk" for="ok"><input type="checkbox" id="ok">Autorizo o uso destes dados apenas para retorno do contato (LGPD).</label>
+<div class="err" id="err">Preencha nome, telefone e a autorização.</div>
+<button class="btn" type="submit">Enviar pedido pelo WhatsApp</button>
+</form>
+<div class="done" id="done">
+<b>Seu comprovante foi gerado</b>
+<img id="rimg" alt="Comprovante da solicitação de serviço" style="width:100%;border-radius:10px;border:1px solid var(--line)">
+<p class="note" id="rnote" style="margin:0">No celular, toque e segure a imagem para salvar ou compartilhar.</p>
+<a class="btn" id="send" href="#" target="_blank" rel="noopener">Enviar solicitação ao Dr. Isaias</a>
+<div class="row" id="dlrow" hidden><button class="btn alt" id="dpng" type="button">Salvar PNG</button><button class="btn alt" id="dpdf" type="button">Salvar PDF</button></div>
+<a class="btn alt" id="self" href="#" target="_blank" rel="noopener">Enviar para o meu WhatsApp</a>
+<p class="note" style="margin:0">O WhatsApp não aceita anexos por link. Salve o comprovante e anexe-o na conversa que abrir.</p>
+<pre id="msg" hidden></pre>
+<button class="btn alt" id="copy" type="button">Copiar mensagem</button>
+<button class="btn alt" id="edit" type="button">Nova solicitação</button>
+</div>
+<p class="ethic">Os honorários são informados após análise individual do caso, conforme o Código de Ética e Disciplina da OAB. Este canal é informativo e não garante resultado.</p>
+</section>
+
+<section id="contato">
+<div class="logo" role="img" aria-label="Logo Isaias Pinto de Souza, Advocacia Criminal"></div>
+<h2>Contato</h2>
+<div class="ct">
+<div><b>Urgência e plantão</b><span id="ctw">WhatsApp: (22) 99606-6992</span></div>
+<div><b>Atendimento presencial</b><span>Macaé e região, com hora marcada</span></div>
+<div><b>Suporte digital</b><span>Reuniões e acompanhamento à distância</span></div>
+<div><b>Registro</b><span>OAB/RJ 267.066</span></div>
+</div>
+<a class="btn" href="#orcamento" style="margin-top:18px">Solicitar Serviços</a>
+<a class="btn alt" id="shareAp" href="#" target="_blank" rel="noopener" style="margin-top:10px">Compartilhar Apresentação</a>
+<button class="btn alt" id="copyAp" type="button" style="margin-top:10px;width:100%">Copiar link da apresentação</button>
+<p class="note" style="margin-top:8px">Link: marlonvinicios04-maker.github.io/app-dr-isaias</p>
+
+</section>
+</main>
+</div>
+<nav><div class="in" id="nav"></div></nav>
+<script>
+{
+const WA='5522996066992'; // número com DDI, ex.: 5522999999999
+const waLink=t=>'https://wa.me/'+WA+(t?'?text='+encodeURIComponent(t):'');
+const ico={
+home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+scale:'<path d="M12 3v18M7 21h10M4 7h16M4 7l-3 7h6zM20 7l-3 7h6z"/>',
+doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',
+phone:'<path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+shield:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>',
+key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/>',
+gavel:'<path d="M14 4l6 6M10 8l6 6M12 6l-4 4M4 20l7-7"/>',
+cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+door:'<path d="M5 21V4h11v17M3 21h18M13 12h.01"/>'};
+const sv=p=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
+const areas=[
+{i:'shield',t:'Prisão em flagrante e audiência de custódia',d:'Acompanhamento na delegacia desde o primeiro momento, verificação da legalidade da prisão e atuação na audiência de custódia.'},
+{i:'key',t:'Habeas Corpus',d:'Pedido de liberdade quando há prisão ilegal ou ameaça indevida à liberdade de locomoção.'},
+{i:'doc',t:'Defesa em inquérito policial',d:'Acompanhamento de depoimentos e diligências durante a investigação, com orientação ao investigado.'},
+{i:'gavel',t:'Tribunal do Júri',d:'Defesa em processos de crimes dolosos contra a vida, da fase de instrução ao plenário do Júri.'},
+{i:'door',t:'Execução penal: progressão e livramento condicional',d:'Acompanhamento da execução da pena, pedidos de progressão de regime, livramento condicional e demais direitos da Lei de Execução Penal.'},
+{i:'scale',t:'Recursos criminais',d:'Apelações, recursos em sentido estrito e demais recursos nos Tribunais Estaduais e Superiores.'},
+{i:'phone',t:'Atendimento urgente 24h',d:'Em caso de prisão ou situação urgente, contato imediato pelo WhatsApp, a qualquer hora.'}];
+document.getElementById('svc').innerHTML=areas.map((a,k)=>'<a href="#atuacao" data-s="'+k+'"><span class="ic">'+sv(ico[a.i])+'</span><span>'+a.t+'</span><span>›</span></a>').join('');
+document.getElementById('svc').addEventListener('click',e=>{const l=e.target.closest('[data-s]');if(!l)return;setTimeout(()=>{const c=document.getElementById('a'+l.dataset.s);if(c){c.classList.add('open');c.scrollIntoView({block:'center'})}},50)});
+document.getElementById('areas').innerHTML=areas.map((a,k)=>'<div class="area" id="a'+k+'"><button type="button" aria-expanded="false"><span class="ic">'+sv(ico[a.i])+'</span><h3>'+a.t+'</h3><span class="ch">›</span></button><div class="bd">'+a.d+'<br><a href="#orcamento" data-a="'+k+'">Solicitar consulta sobre isto</a></div></div>').join('');
+document.getElementById('chips').innerHTML=areas.map((a,k)=>'<label><input type="radio" name="assunto" id="as'+k+'" value="'+a.t+'"'+(k?'':' checked')+'><span>'+a.t+'</span></label>').join('')+'<label><input type="radio" name="assunto" id="as9" value="Outro assunto"><span>Outro</span></label>';
+const tabs=[['inicio','Início','home'],['atuacao','Atuação','scale'],['agenda','Agenda','cal'],['orcamento','Solicitar Serviços','doc'],['contato','Contato','phone']];
+document.getElementById('nav').innerHTML=tabs.map(t=>'<a href="#'+t[0]+'" data-t="'+t[0]+'">'+sv(ico[t[2]])+t[1]+'</a>').join('');
+const show=()=>{const h=location.hash.slice(1);const id=tabs.some(t=>t[0]===h)?h:'inicio';
+document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===id));
+document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===id));window.scrollTo(0,0)};
+addEventListener('hashchange',show);show();
+document.getElementById('areas').addEventListener('click',e=>{
+const l=e.target.closest('[data-a]');if(l){const r=document.getElementById('as'+l.dataset.a);if(r)r.checked=true;return}
+const b=e.target.closest('button');if(!b)return;const c=b.parentElement;c.classList.toggle('open');b.setAttribute('aria-expanded',c.classList.contains('open'))});
+const urg=document.getElementById('urg');
+urg.href=waLink('Olá, Dr. Isaias. Preciso de atendimento de urgência.');
+const $=id=>document.getElementById(id);
+const KEY='isaias-form';
+const fields=['nome','tel','cidade','urgencia','relato','canal'];
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');fields.forEach(f=>{if(s[f])$(f).value=s[f]})}catch(e){}
+$('f').addEventListener('input',()=>{try{const s={};fields.forEach(f=>s[f]=$(f).value);localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}});
+$('f').addEventListener('submit',e=>{e.preventDefault();
+if(!$('nome').value.trim()||!$('tel').value.trim()||!$('ok').checked){$('err').style.display='block';return}
+$('err').style.display='none';
+const as=(document.querySelector('[name=assunto]:checked')||{}).value||'';
+const t=['Olá, Dr. Isaias. Gostaria de solicitar uma consulta/orçamento.','','Nome: '+$('nome').value.trim(),'Telefone: '+$('tel').value.trim(),$('cidade').value.trim()?'Cidade: '+$('cidade').value.trim():'','Assunto: '+as,'Urgência: '+$('urgencia').value,'Retorno por: '+$('canal').value,$('relato').value.trim()?'\nDepoimento: '+$('relato').value.trim():''].filter(Boolean).join('\n');
+const now=new Date(),prot='IPS-'+now.getFullYear()+p2(now.getMonth()+1)+p2(now.getDate())+'-'+p2(now.getHours())+p2(now.getMinutes())+p2(now.getSeconds());
+const R={prot,quando:p2(now.getDate())+'/'+p2(now.getMonth()+1)+'/'+now.getFullYear()+' às '+p2(now.getHours())+':'+p2(now.getMinutes()),nome:$('nome').value.trim(),tel:$('tel').value.trim(),cidade:$('cidade').value.trim()||'Não informada',assunto:as,urg:$('urgencia').value,canal:$('canal').value};
+const tt=t.replace('Gostaria de solicitar uma consulta/orçamento.','Gostaria de solicitar um serviço.')+'\n\nProtocolo: '+prot;
+$('msg').textContent=tt;$('send').href=waLink(tt);
+let dg=String(R.tel).replace(/\D/g,'');if(dg.length>=10&&dg.length<=11)dg='55'+dg;
+const mine='Comprovante de solicitação, Dr. Isaias Pinto de Souza, Advocacia Criminal\nProtocolo: '+prot+'\nData: '+R.quando+'\nNome: '+R.nome+'\nTelefone: '+R.tel+'\nCidade: '+R.cidade+'\nAssunto: '+R.assunto+'\nUrgência: '+R.urg;
+$('self').href='https://wa.me/'+(dg.length>=12?dg:'')+'?text='+encodeURIComponent(mine);
+$('f').style.display='none';$('done').classList.add('on');$('done').scrollIntoView({block:'start'});receipt(R)});
+$('edit').addEventListener('click',()=>{$('done').classList.remove('on');$('f').style.display='grid'});
+const dn=['dom','seg','ter','qua','qui','sex','sáb'],dl=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const mn=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const p2=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const tm=s=>{const[a,b]=String(s||'0:0').split(':').map(Number);return a*60+(b||0)};
+const hm=m=>p2(Math.floor(m/60))+':'+p2(m%60);
+const br=s=>{const d=pd(s);return dl[d.getDay()]+', '+p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear()};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let cfg={dias:[1,2,3,4,5],ini:'09:00',fim:'18:00',dur:60},busy=[],mine=[],db=null,uid=null,ready=false,selD=null,selT=null,mon=new Date(),selO=ds(new Date()),editId=null;
+mon.setDate(1);
+$('bas').innerHTML=areas.map(a=>'<option>'+a.t+'</option>').join('')+'<option>Outro assunto</option>';
+const days=()=>{const o=[];const d=new Date();for(let i=0;o.length<14&&i<60;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);if(cfg.dias.includes(x.getDay()))o.push(ds(x))}return o};
+const free=s=>{const d=pd(s);if(!cfg.dias.includes(d.getDay()))return[];const now=new Date(),lim=s===ds(now)?now.getHours()*60+now.getMinutes()+60:-1;const o=[];const f=tm(cfg.fim),u=+cfg.dur||60;
+for(let m=tm(cfg.ini);m+u<=f;m+=u){if(m<lim)continue;if(busy.some(b=>b.d===s&&m<b.f&&b.i<m+u))continue;o.push(m)}return o};
+let cm=new Date();cm.setDate(1);
+const rCli=()=>{const L=days(),T=new Date(),t0=ds(T),lim=new Date(T.getFullYear(),T.getMonth(),T.getDate()+60);
+const ok=x=>{if(x<t0||pd(x)>lim)return false;return ready?free(x).length>0:cfg.dias.includes(pd(x).getDay())};
+if(!selD||!ok(selD)){selD=null;for(let k=0;k<=60;k++){const x=ds(new Date(T.getFullYear(),T.getMonth(),T.getDate()+k));if(ok(x)){selD=x;break}}if(selD){const q=pd(selD);cm=new Date(q.getFullYear(),q.getMonth(),1)}}
+const y=cm.getFullYear(),m=cm.getMonth();$('cTit').textContent=mn[m]+' '+y;
+$('cPrev').disabled=y===T.getFullYear()&&m<=T.getMonth();$('cNext').disabled=new Date(y,m+1,1)>lim;
+let h=dn.map(x=>'<span>'+x.slice(0,1).toUpperCase()+'</span>').join('');const st=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();
+for(let k=0;k<st;k++)h+='<span></span>';
+for(let d=1;d<=n;d++){const x=y+'-'+p2(m+1)+'-'+p2(d),a=ok(x);h+='<button type="button" data-d="'+x+'"'+(a?'':' disabled')+' class="'+[a?'av':'',x===selD?'on':'',x===t0?'td':''].join(' ')+'" aria-label="'+br(x)+(a?', com horários livres':', sem horários')+'">'+d+'</button>'}
+$('days').innerHTML=h;
+if(!ready){$('sTit').textContent='';$('sSub').textContent='';$('slots').innerHTML='<p class="note">Carregando horários…</p>';return}
+if(!selD){$('sTit').textContent='Sem horários livres';$('sSub').textContent='Não há vagas nos próximos 60 dias. Fale pelo WhatsApp.';$('slots').innerHTML='';$('bk').hidden=true;return}
+const F=free(selD);$('sTit').textContent=br(selD).replace(/^./,c=>c.toUpperCase());$('sSub').textContent=F.length+(F.length===1?' horário livre':' horários livres')+'. Toque para escolher.';
+const grp=[['Manhã',F.filter(v=>v<720)],['Tarde',F.filter(v=>v>=720&&v<1080)],['Noite',F.filter(v=>v>=1080)]].filter(g=>g[1].length);
+$('slots').innerHTML=grp.map(g=>'<div class="per">'+g[0]+'</div>'+g[1].map(v=>'<button type="button" data-t="'+v+'" class="'+(v===selT?'on':'')+'">'+hm(v)+'</button>').join('')).join('');
+if(selT!=null&&!F.includes(selT))selT=null;$('bk').hidden=selT==null;if(selT!=null)$('pick').textContent=br(selD)+' às '+hm(selT);bkLink()};
+$('cPrev').addEventListener('click',()=>{cm=new Date(cm.getFullYear(),cm.getMonth()-1,1);rCli()});
+$('cNext').addEventListener('click',()=>{cm=new Date(cm.getFullYear(),cm.getMonth()+1,1);rCli()});
+const bkLink=()=>{if(selT==null)return;const t=['Olá, Dr. Isaias. Gostaria de agendar um atendimento.','','Data: '+br(selD),'Horário: '+hm(selT),'Atendimento: '+$('bmod').value,'Assunto: '+$('bas').value,'Nome: '+$('bnome').value.trim(),'Telefone: '+$('btel').value.trim()].join('\n');$('bsend').href=waLink(t)};
+$('days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;selD=b.dataset.d;selT=null;rCli()});
+$('slots').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;selT=+b.dataset.t;rCli();$('bk').scrollIntoView({behavior:'smooth',block:'nearest'})});
+$('bk').addEventListener('input',bkLink);
+$('bsend').addEventListener('click',e=>{if(!$('bnome').value.trim()||!$('btel').value.trim()){e.preventDefault();$('berr').style.display='block'}else $('berr').style.display='none'});
+const rOwn=()=>{if($('own').hidden)return;const y=mon.getFullYear(),m=mon.getMonth();$('mTit').textContent=mn[m]+' '+y;
+const st=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),td=ds(new Date()),has=new Set(mine.map(x=>x.d));let h=dn.map(x=>'<span>'+x+'</span>').join('');
+for(let i=0;i<st;i++)h+='<span></span>';
+for(let d=1;d<=n;d++){const s=y+'-'+p2(m+1)+'-'+p2(d);h+='<button type="button" data-o="'+s+'" class="'+[s===selO?'on':'',s===td?'td':'',cfg.dias.includes(new Date(y,m,d).getDay())?'':'off'].join(' ')+'">'+d+(has.has(s)?'<i></i>':'')+'</button>'}
+$('cal').innerHTML=h;$('dTit').textContent=br(selO);
+const L=mine.filter(x=>x.d===selO).sort((a,b)=>a.i-b.i);
+$('dl').innerHTML=L.length?L.map(x=>'<button type="button" class="ev" data-e="'+esc(x.id)+'"><b>'+hm(x.i)+'</b><span><b>'+esc(x.t)+'</b><small>'+hm(x.i)+' às '+hm(Math.min(x.f,1439))+(x.l?' · '+esc(x.l):'')+'</small>'+(x.o?'<small>'+esc(x.o)+'</small>':'')+'</span></button>').join(''):'<p class="note">Nenhum compromisso neste dia.</p>'};
+$('cal').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;selO=b.dataset.o;rOwn()});
+$('mPrev').addEventListener('click',()=>{mon.setMonth(mon.getMonth()-1);rOwn()});
+$('mNext').addEventListener('click',()=>{mon.setMonth(mon.getMonth()+1);rOwn()});
+const openF=x=>{editId=x?x.id:null;$('cfTit').textContent=x?'Editar compromisso':'Novo compromisso';$('cd').value=x?x.d:selO;$('ch').value=x?hm(x.i):'09:00';$('cdur').value=x?String(x.f-x.i):'60';if(!$('cdur').value)$('cdur').value='60';$('ct').value=x?x.t:'';$('cl').value=x?x.l||'':'';$('co').value=x?x.o||'':'';$('cdel').hidden=!x;$('cerr').style.display='none';$('cf').hidden=false;$('cf').scrollIntoView({behavior:'smooth',block:'start'})};
+$('novo').addEventListener('click',()=>openF(null));
+$('dl').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b)openF(mine.find(x=>x.id===b.dataset.e))});
+$('ccan').addEventListener('click',()=>{$('cf').hidden=true});
+const say=t=>{$('aerr').hidden=!t;$('aerr').textContent=t||''};
+$('cf').addEventListener('submit',async e=>{e.preventDefault();if(!$('cd').value||!$('ch').value||!$('ct').value.trim()){$('cerr').style.display='block';return}
+const id=editId||Date.now().toString(36)+Math.random().toString(36).slice(2,6),i=tm($('ch').value),f=+$('cdur').value>=480?1440:i+ +$('cdur').value;
+const r={d:$('cd').value,i,f,t:$('ct').value.trim(),l:$('cl').value.trim(),o:$('co').value.trim()};
+$('csave').disabled=true;try{await db.doc('data/users/'+uid+'/'+id).set(r);await db.doc('ocupados/'+id).set({d:r.d,i:r.i,f:r.f});selO=r.d;const k=pd(r.d);mon=new Date(k.getFullYear(),k.getMonth(),1);$('cf').hidden=true;say('')}catch(err){say('Não foi possível salvar. Tente novamente.')}$('csave').disabled=false;rOwn()});
+$('cdel').addEventListener('click',async()=>{if(!editId)return;try{await db.doc('data/users/'+uid+'/'+editId).delete();await db.doc('ocupados/'+editId).delete();$('cf').hidden=true}catch(err){say('Não foi possível excluir.')}});
+const rCfg=()=>{$('wd').innerHTML=dn.map((x,k)=>'<label><input type="checkbox" id="wd'+k+'" value="'+k+'"'+(cfg.dias.includes(k)?' checked':'')+'>'+x+'</label>').join('');$('hi').value=cfg.ini;$('hfim').value=cfg.fim;$('hd').value=String(cfg.dur)};
+$('hf').addEventListener('submit',async e=>{e.preventDefault();const c={dias:[...document.querySelectorAll('#wd input:checked')].map(x=>+x.value),ini:$('hi').value||'09:00',fim:$('hfim').value||'18:00',dur:+$('hd').value||60};
+$('hsave').disabled=true;try{await db.doc('config/horarios').set(c);$('hsave').textContent='Horário salvo'}catch(err){say('Não foi possível salvar o horário.')}$('hsave').disabled=false});
+const view=a=>{$('vCli').classList.toggle('on',!a);$('vAdm').classList.toggle('on',a);$('cli').hidden=a;$('own').hidden=!a;if(a)rOwn();else rCli()};
+$('vCli').addEventListener('click',()=>view(false));$('vAdm').addEventListener('click',()=>view(true));
+rCli();
+const fail=()=>{if(ready)return;$('slots').innerHTML='<p class="note">A agenda online não carregou neste acesso. Peça seu horário pelo WhatsApp.</p><a class="btn" href="'+waLink('Olá, Dr. Isaias. Gostaria de agendar um atendimento.')+'" target="_blank" rel="noopener" style="grid-column:1/-1">Pedir horário pelo WhatsApp</a>'};
+const to=setTimeout(fail,10000);
+const FB_CFG={apiKey:'AIzaSyATpXK2Wi4dQzRb2rTCB0IgJ8jj91Ja9Go',authDomain:'app-dr-isaias.firebaseapp.com',projectId:'app-dr-isaias',storageBucket:'app-dr-isaias.firebasestorage.app',messagingSenderId:'944529464454',appId:'1:944529464454:web:32119b1e72fb0815eb0507'};
+const FB_OWNER='k29ndOycqDhavEtVMwTgfeh2wpy1'; // UID do Dr. Isaias no Firebase Authentication
+const inClaude=!!(window.claude&&window.claude.use);
+const ld=u=>new Promise((r,j)=>{const sc=document.createElement('script');sc.src=u;sc.onload=r;sc.onerror=j;document.head.appendChild(sc)});
+let fbAuth=null,unMine=null;
+const fbInit=async()=>{if(!FB_CFG)return null;const B='https://cdn.jsdelivr.net/npm/firebase@10.12.2/';
+await ld(B+'firebase-app-compat.js');await ld(B+'firebase-auth-compat.js');await ld(B+'firebase-firestore-compat.js');
+const app=firebase.initializeApp(FB_CFG);const fs=firebase.firestore(app);fbAuth=firebase.auth(app);
+return{doc:p=>{const r=fs.doc(p);return{set:o=>r.set(o),delete:()=>r.delete(),onSnapshot:(cb,er)=>r.onSnapshot(x=>cb({exists:x.exists,data:()=>x.data()}),er)}},
+collection:p=>{const r=fs.collection(p);return{onSnapshot:(cb,er)=>r.onSnapshot(x=>cb({docs:x.docs.map(d=>({id:d.id,data:()=>d.data()}))}),er)}}}};
+const ownOn=()=>{$('seg').hidden=false;rCfg();if(unMine)unMine();
+unMine=db.collection('data/users/'+uid).onSnapshot(s=>{mine=s.docs.map(d=>{const x=d.data();return{id:d.id,d:String(x.d),i:+x.i,f:+x.f,t:x.t,l:x.l,o:x.o}});rOwn()},()=>say('Não foi possível carregar seus compromissos.'))};
+const ownOff=()=>{if(unMine)unMine();unMine=null;mine=[];uid=null;$('seg').hidden=true;view(false)};
+(async()=>{try{db=inClaude?await window.claude.use('db'):await fbInit();if(!db){clearTimeout(to);fail();return}
+let gotB=false,gotC=false;const go=()=>{if(gotB&&gotC){clearTimeout(to);ready=true;rCli();rOwn()}};
+db.doc('config/horarios').onSnapshot(s=>{if(s.exists){const c=s.data();cfg={dias:Array.isArray(c.dias)?c.dias.map(Number):cfg.dias,ini:String(c.ini||'09:00'),fim:String(c.fim||'18:00'),dur:+c.dur||60}}gotC=true;rCfg();go()},()=>{gotC=true;go()});
+db.collection('ocupados').onSnapshot(s=>{busy=s.docs.map(d=>{const x=d.data();return{d:String(x.d),i:+x.i,f:+x.f}});gotB=true;go()},()=>{clearTimeout(to);fail()});
+if(inClaude){const user=await window.claude.use('user');const adm=(await user?.canEdit())??false;if(adm){uid=await user.id();ownOn()}}
+else{$('lg').hidden=false;fbAuth.onAuthStateChanged(u=>{const ok=!!u&&u.uid===FB_OWNER;$('lgf').hidden=!!u;$('lgo').hidden=!u;$('lgw').textContent=u?(ok?'Conectado como advogado.':'Esta conta não tem acesso à agenda.'):'';if(ok){uid=u.uid;ownOn()}else ownOff()})}
+}catch(err){clearTimeout(to);fail()}})();
+let rc=null,rR=null,logoImg=null;
+const loadLogo=()=>new Promise(r=>{if(logoImg)return r(logoImg);const i=new Image();i.onload=()=>{logoImg=i;r(i)};i.onerror=()=>r(null);i.src='logo.jpg'});
+const wrap=(c,t,x,y,w,lh)=>{const ws=String(t).split(' ');let l='';for(const w2 of ws){const tst=l?l+' '+w2:w2;if(c.measureText(tst).width>w&&l){c.fillText(l,x,y);y+=lh;l=w2}else l=tst}if(l){c.fillText(l,x,y);y+=lh}return y};
+const receipt=async R=>{rR=R;const W=1080,H=1500,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+g.fillStyle='#0c0a08';g.fillRect(0,0,W,H);
+const lg=await loadLogo();const LH=560;
+if(lg){const sw=lg.naturalWidth,sh=lg.naturalHeight,tr=W/LH;let cw=sw,ch=sw/tr;if(ch>sh){ch=sh;cw=sh*tr}g.drawImage(lg,(sw-cw)/2,(sh-ch)/2,cw,ch,0,0,W,LH);
+const gr=g.createLinearGradient(0,LH-160,0,LH);gr.addColorStop(0,'rgba(12,10,8,0)');gr.addColorStop(1,'#0c0a08');g.fillStyle=gr;g.fillRect(0,LH-160,W,160)}
+else{g.fillStyle='#e2c27a';g.font='600 120px Cinzel, Georgia, serif';g.textAlign='center';g.fillText('IPS',W/2,300);g.font='600 44px Cinzel, Georgia, serif';g.fillText('Isaias Pinto de Souza',W/2,380);g.textAlign='left'}
+g.strokeStyle='#c9a24c';g.lineWidth=4;g.strokeRect(24,24,W-48,H-48);
+let y=LH+40;g.textAlign='center';g.fillStyle='#e2c27a';g.font='600 50px Cinzel, Georgia, serif';g.fillText('Comprovante de solicitação',W/2,y);
+y+=50;g.fillStyle='#cfd2d6';g.font='500 30px Inter, Arial, sans-serif';g.fillText('Protocolo '+R.prot+'  ·  '+R.quando,W/2,y);
+y+=30;g.fillStyle='#6b5426';g.fillRect(90,y,W-180,2);y+=60;g.textAlign='left';
+const rows=[['Nome',R.nome],['Telefone',R.tel],['Cidade',R.cidade],['Assunto',R.assunto],['Urgência',R.urg],['Retorno por',R.canal]];
+for(const[k,v] of rows){g.fillStyle='#b3a994';g.font='500 28px Inter, Arial, sans-serif';g.fillText(k,90,y);g.fillStyle='#f2ece1';g.font='600 36px Inter, Arial, sans-serif';y=wrap(g,v,90,y+44,W-180,44)+22}
+g.fillStyle='#6b5426';g.fillRect(90,H-200,W-180,2);g.textAlign='center';g.fillStyle='#e2c27a';g.font='600 32px Cinzel, Georgia, serif';g.fillText('Dr. Isaias Pinto de Souza · OAB/RJ 267.066',W/2,H-150);
+g.fillStyle='#cfd2d6';g.font='400 26px Inter, Arial, sans-serif';g.fillText('WhatsApp (22) 99606-6992 · Macaé e região',W/2,H-108);g.fillStyle='#b3a994';g.font='400 22px Inter, Arial, sans-serif';g.fillText('Registro do envio da solicitação. O atendimento é confirmado pelo escritório.',W/2,H-70);
+rc=c;try{$('rimg').src=c.toDataURL('image/png')}catch(e){$('rnote').textContent='Não foi possível gerar a imagem neste aparelho.'}};
+const blobOf=(c,t,q)=>new Promise((r,j)=>c.toBlob(b=>b?r(b):j(new Error('blob')),t,q));
+let dls=null;const AA=window.AndroidApp;
+if(AA){dls={save:async({filename,data})=>{const b=data instanceof Blob?new Uint8Array(await data.arrayBuffer()):new Uint8Array(data);let bin='';for(let i=0;i<b.length;i+=32768)bin+=String.fromCharCode.apply(null,b.subarray(i,i+32768));AA.share(btoa(bin),filename.endsWith('.pdf')?'application/pdf':'image/png',filename);return{status:'saved'}}};$('dlrow').hidden=false;$('dpng').textContent='Compartilhar PNG';$('dpdf').textContent='Compartilhar PDF';$('rnote').textContent='Use os botões abaixo para enviar o comprovante pelo WhatsApp.'}
+else if(!(window.claude&&window.claude.use)){dls={save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data]);const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return{status:'saved'}}};$('dlrow').hidden=false}
+else(async()=>{try{dls=await window.claude?.use?.('downloads');if(dls)$('dlrow').hidden=false}catch(e){}})();
+const fname=()=>'comprovante-'+(rR?rR.prot:'IPS');
+const saveErr=e=>{if(e&&e.code==='declined')return;$('rnote').textContent='Não foi possível salvar o arquivo aqui. Toque e segure a imagem para salvá-la.'};
+$('dpng').addEventListener('click',async()=>{if(!rc||!dls)return;try{await dls.save({filename:fname()+'.png',data:await blobOf(rc,'image/png')})}catch(e){saveErr(e)}});
+const jsp=()=>new Promise((r,j)=>{if(window.jspdf)return r(window.jspdf);const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';sc.onload=()=>r(window.jspdf);sc.onerror=j;document.head.appendChild(sc)});
+$('dpdf').addEventListener('click',async()=>{if(!rc||!dls)return;$('dpdf').textContent='Gerando…';try{const J=await jsp();const d=new J.jsPDF({unit:'pt',format:'a4'});const pw=d.internal.pageSize.getWidth(),ph=d.internal.pageSize.getHeight();d.setFillColor(12,10,8);d.rect(0,0,pw,ph,'F');const iw=pw-60,ih=iw*rc.height/rc.width;const sc2=Math.min(1,(ph-60)/ih);d.addImage(rc.toDataURL('image/jpeg',0.92),'JPEG',(pw-iw*sc2)/2,30,iw*sc2,ih*sc2);
+await dls.save({filename:fname()+'.pdf',data:d.output('arraybuffer')})}catch(e){saveErr(e)}$('dpdf').textContent=AA?'Compartilhar PDF':'Salvar PDF'});
+const AP='https://marlonvinicios04-maker.github.io/app-dr-isaias/';
+$('shareAp').href='https://wa.me/?text='+encodeURIComponent('Conheça o Dr. Isaias Pinto de Souza, advogado criminalista em Macaé e região (OAB/RJ 267.066): '+AP);
+$('copyAp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(AP);$('copyAp').textContent='Link copiado'}catch(e){$('copyAp').textContent='Não foi possível copiar'}});
+$('lgf').addEventListener('submit',async e=>{e.preventDefault();if(!fbAuth)return;$('lgw').textContent='Entrando…';try{await fbAuth.signInWithEmailAndPassword($('lge').value.trim(),$('lgs').value);$('lgs').value=''}catch(err){$('lgw').textContent='E-mail ou senha incorretos.'}});
+$('lgo').addEventListener('click',()=>{if(fbAuth)fbAuth.signOut()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('copy').textContent='Copiado'}catch(e){$('copy').textContent='Não foi possível copiar'}});
+}
+</script>
+</body>
+</html>

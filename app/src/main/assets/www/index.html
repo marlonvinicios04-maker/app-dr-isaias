@@ -279,7 +279,7 @@ summary{cursor:pointer;font-weight:600;min-height:28px}
 <a class="btn" href="#orcamento" style="margin-top:18px">Solicitar Serviços</a>
 <a class="btn alt" id="shareAp" href="#" target="_blank" rel="noopener" style="margin-top:10px">Compartilhar Apresentação</a>
 <button class="btn alt" id="copyAp" type="button" style="margin-top:10px;width:100%">Copiar link da apresentação</button>
-<p class="note" style="margin-top:8px">Link: claude.ai/artifact/9XDtiyyuHJ1ZDURTjYvmPA</p>
+<p class="note" style="margin-top:8px">Link: marlonvinicios04-maker.github.io/app-dr-isaias</p>
 
 </section>
 </main>
@@ -449,6 +449,7 @@ rc=c;try{$('rimg').src=c.toDataURL('image/png')}catch(e){$('rnote').textContent=
 const blobOf=(c,t,q)=>new Promise((r,j)=>c.toBlob(b=>b?r(b):j(new Error('blob')),t,q));
 let dls=null;const AA=window.AndroidApp;
 if(AA){dls={save:async({filename,data})=>{const b=data instanceof Blob?new Uint8Array(await data.arrayBuffer()):new Uint8Array(data);let bin='';for(let i=0;i<b.length;i+=32768)bin+=String.fromCharCode.apply(null,b.subarray(i,i+32768));AA.share(btoa(bin),filename.endsWith('.pdf')?'application/pdf':'image/png',filename);return{status:'saved'}}};$('dlrow').hidden=false;$('dpng').textContent='Compartilhar PNG';$('dpdf').textContent='Compartilhar PDF';$('rnote').textContent='Use os botões abaixo para enviar o comprovante pelo WhatsApp.'}
+else if(!(window.claude&&window.claude.use)){dls={save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data]);const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return{status:'saved'}}};$('dlrow').hidden=false}
 else(async()=>{try{dls=await window.claude?.use?.('downloads');if(dls)$('dlrow').hidden=false}catch(e){}})();
 const fname=()=>'comprovante-'+(rR?rR.prot:'IPS');
 const saveErr=e=>{if(e&&e.code==='declined')return;$('rnote').textContent='Não foi possível salvar o arquivo aqui. Toque e segure a imagem para salvá-la.'};
@@ -456,7 +457,7 @@ $('dpng').addEventListener('click',async()=>{if(!rc||!dls)return;try{await dls.s
 const jsp=()=>new Promise((r,j)=>{if(window.jspdf)return r(window.jspdf);const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';sc.onload=()=>r(window.jspdf);sc.onerror=j;document.head.appendChild(sc)});
 $('dpdf').addEventListener('click',async()=>{if(!rc||!dls)return;$('dpdf').textContent='Gerando…';try{const J=await jsp();const d=new J.jsPDF({unit:'pt',format:'a4'});const pw=d.internal.pageSize.getWidth(),ph=d.internal.pageSize.getHeight();d.setFillColor(12,10,8);d.rect(0,0,pw,ph,'F');const iw=pw-60,ih=iw*rc.height/rc.width;const sc2=Math.min(1,(ph-60)/ih);d.addImage(rc.toDataURL('image/jpeg',0.92),'JPEG',(pw-iw*sc2)/2,30,iw*sc2,ih*sc2);
 await dls.save({filename:fname()+'.pdf',data:d.output('arraybuffer')})}catch(e){saveErr(e)}$('dpdf').textContent=AA?'Compartilhar PDF':'Salvar PDF'});
-const AP='https://claude.ai/artifact/9XDtiyyuHJ1ZDURTjYvmPA';
+const AP='https://marlonvinicios04-maker.github.io/app-dr-isaias/';
 $('shareAp').href='https://wa.me/?text='+encodeURIComponent('Conheça o Dr. Isaias Pinto de Souza, advogado criminalista em Macaé e região (OAB/RJ 267.066): '+AP);
 $('copyAp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(AP);$('copyAp').textContent='Link copiado'}catch(e){$('copyAp').textContent='Não foi possível copiar'}});
 $('lgf').addEventListener('submit',async e=>{e.preventDefault();if(!fbAuth)return;$('lgw').textContent='Entrando…';try{await fbAuth.signInWithEmailAndPassword($('lge').value.trim(),$('lgs').value);$('lgs').value=''}catch(err){$('lgw').textContent='E-mail ou senha incorretos.'}});
